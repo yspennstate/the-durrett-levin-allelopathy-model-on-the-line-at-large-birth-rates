@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={The Durrett--Levin inhibition model on the line at large birth rates},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{section}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+
+\title{The Durrett--Levin allelopathy model on the line\\ at large birth rates}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the model of Durrett and Levin two types compete for the sites of a lattice. Type $1$ has the smaller birth rate, and it raises the death rate of a neighbouring particle of type $2$ by $\gamma$ times the fraction of neighbours of type $1$. We study the model on $\ZZ$ with nearest-neighbour interaction, birth rates $\beta$ and $r\beta$ with $r\ge1$, and natural death rate $1$. We construct rational functions $g_0(r),g_1(r),\dots$ such that, for every $n$ and $\eps>0$ and all large $\beta$, type $2$ wins if $\gamma\le\sum_{j\le n}g_j\beta^{-j}-\eps\beta^{-n}$, and type $1$ wins if $\gamma\ge\sum_{j\le n}g_j\beta^{-j}+\eps\beta^{-n}$. Here $g_0=2(r-1)$, $g_1=6(r-1)$ and $g_2=2(r-1)(9r+1)/r$, and we compute $g_3$. In particular, if $r>1$, type $2$ wins at $\gamma=2(r-1)$ for all large $\beta$. We also show that for all values of the rates no translation invariant stationary law has both types. For translation invariant laws this solves a problem of Durrett on the line with nearest-neighbour interaction. Near the dividing value the interface between the two types, suitably rescaled, converges to Brownian motion with drift.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 82C22, 92D25.
+
+\noindent\emph{Keywords.} Multitype contact process, allelopathy, competition, interface, block construction.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The model and what was known}
+Durrett and Levin~\cite{DL97} introduced a spatial model for two strains of \emph{E. coli}. One strain produces colicin, a chemical that kills the other strain. Each site of a lattice is vacant (state $0$) or carries one particle of type $1$ (the producer) or of type $2$ (the sensitive strain). Let $f_i(x)$ be the fraction of the neighbours of $x$ that carry type $i$. The rates at $x$ are
+\begin{equation}\label{eq:model}
+ 0\to i \text{ at rate } \beta_i f_i(x),\qquad 1\to0\text{ at rate }1,\qquad 2\to0\text{ at rate }1+\gamma f_1(x).
+\end{equation}
+For $\gamma=0$ this is the multitype contact process of Neuhauser~\cite{Neu92}, who proved that the type with the larger birth rate wins. The rate $\gamma$ helps type $1$, so the interesting case is $\beta_1<\beta_2$. Durrett and Levin studied the mean-field equation and simulated the process on a grid. In the simulations one of the two types takes over, and which one it is depends on $\gamma$. Durrett~\cite[Example~2.3]{Dur09} asked for a proof.
+
+\smallskip
+\noindent\emph{Problem 6 of~\cite{Dur09}.} Show that coexistence is not possible in the colicin model when $\beta_1<\beta_2$ and $\delta_1=\delta_2=1$.
+\smallskip
+
+\noindent Here $\delta_i$ are the natural death rates. Coexistence means that there is a stationary law which concentrates on configurations with infinitely many sites of each type. The lattice is not named in the problem, and the simulation shown there is on a two-dimensional grid.
+
+Lanchier and Mercer~\cite{LM24} gave the first proofs for the spatial model, on $\ZZ^d$ with a neighbourhood of any finite range. Let $\beta_c$ be the critical value of the one-type process. They show that for $\beta_2>\beta_1>\beta_c$ type $2$ wins if $\gamma$ is small enough (Theorem~1.1). They also show that type $1$ survives if $\gamma$ is large enough, and wins if in addition $d=1$ and only nearest neighbours interact (Theorem~1.2). For equal birth rates and $\gamma>0$ type $1$ wins in dimension $d\ge3$ (Theorem~1.3). For fixed $\beta_1$ and $\gamma$ type $2$ wins if $\beta_2$ is large enough (Theorem~1.4), and type $2$ survives in an explicit region if the range is long (Theorem~1.5). The critical values in these theorems are not computed. Lanchier and Mercer conjecture that there is a single critical value of $\gamma$, with type $2$ winning below and type $1$ winning above it. They write that the absence of a phase of coexistence is an open problem.
+
+For the nearest-neighbour model on the line we determine the dividing value to every order in $1/\beta$ as $\beta\to\infty$. This includes equal birth rates, for which Theorem~1.3 of~\cite{LM24} assumes $d\ge3$. We also show, for all rates, that no translation invariant stationary law has both types.
+
+\subsection{Results}
+We take the model~\eqref{eq:model} on $\ZZ$ with nearest-neighbour interaction. So $f_i(x)\in\{0,\frac12,1\}$, and this is the one-dimensional nearest-neighbour case of~\cite{LM24}. We write
+\[
+ \beta_1=\beta,\qquad \beta_2=r\beta,\qquad r\ge1,
+\]
+and study large $\beta$. The process is denoted by $\eta_t$.
+
+For $f\in\{1,2\}$ let $e$ be the other type. Let $S_f$ be the event that a particle of type $f$ is present at all times. Let $\zeta^f_t$ be the one-type contact process of type $f$: births onto each neighbour at rate $\beta_f/2$, deaths at rate $1$, started from all sites occupied. It is driven by the same Poisson processes as $\eta$ (\cref{sec:graph}). Let $\nu_f$ be the limit law of $\zeta^f_t$ as $t\to\infty$, the upper invariant law, viewed as a law on $\{0,f\}^\ZZ$.
+
+\begin{definition}\label{def:wins}
+Type $f$ \emph{wins} at $(r,\beta,\gamma)$ if there is $c>0$ such that for every initial configuration
+\begin{enumerate}
+\item[(i)] $\PP(S_f)>0$ if there is at least one particle of type $f$, and $\PP(S_f)=1$ if there are infinitely many;
+\item[(ii)] almost surely on $S_f$ there is $t_0<\infty$ with $\eta_t(x)=\zeta^f_t(x)$ for all $t\ge t_0$ and $|x|\le ct$;
+\item[(iii)] as $t\to\infty$ the law of $\eta_t$ converges weakly to $\PP(S_f)\,\nu_f+\PP(S_f^c\cap S_e)\,\nu_e+\PP(S_f^c\cap S_e^c)\,\delta_{\mathbf 0}$.
+\end{enumerate}
+\end{definition}
+
+If type $f$ wins, every stationary law is a mixture of $\nu_1$, $\nu_2$ and $\delta_{\mathbf 0}$, so there is no coexistence. If the initial law is translation invariant and has infinitely many particles of type $f$, then by (iii) type $f$ has a positive limit density and the density of type $e$ tends to $0$, which is the meaning of ``wins'' in~\cite{LM24}. The form of (ii) and (iii) follows Mountford, Barrios Pantoja and Valesin~\cite[Theorems~1.1 and~1.2]{MBV19}, who proved such statements for $\gamma=0$ and unequal birth rates.
+
+\begin{theorem}\label{thm:main}
+There are rational functions $g_0,g_1,\dots$ of $r$ without poles in $[1,\infty)$, with $g_0(r)=2(r-1)$ and $g_j(1)=0$ for all $j$, such that the following holds. Let $n\ge0$, $\eps>0$ and $\bar r\ge1$, and put $\Gamma_n(\beta)=\sum_{j=0}^ng_j(r)\beta^{-j}$. There is $\beta_0=\beta_0(n,\eps,\bar r)$ such that for all $\beta\ge\beta_0$ and all $r\in[1,\bar r]$
+\begin{enumerate}
+\item[(a)] type $2$ wins for every $\gamma\ge0$ with $\gamma\le\Gamma_n(\beta)-\eps\beta^{-n}$;
+\item[(b)] type $1$ wins for every $\gamma\ge\Gamma_n(\beta)+\eps\beta^{-n}$.
+\end{enumerate}
+\end{theorem}
+
+The functions $g_j$ are given by a recursion with finitely many arithmetic operations for each $j$ (\cref{sec:front}).
+
+\begin{theorem}\label{thm:coeff}
+We have
+\begin{gather*}
+ g_1=6(r-1),\qquad g_2=\frac{2(r-1)(9r+1)}{r},\\
+ g_3=\frac{(r-1)(333r^5+1476r^4+1673r^3+469r^2+98r+15)}{2r^2(r+1)(r+3)(3r+1)}.
+\end{gather*}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\begin{enumerate}
+\item[(a)] Let $r>1$. If $\gamma$ is one of $2(r-1)$, $\Gamma_1(\beta)$ and $\Gamma_2(\beta)$, then type $2$ wins for all sufficiently large $\beta$.
+\item[(b)] Let $r=1$. For every $n$ there is $\beta_0(n)$ such that type $1$ wins for all $\beta\ge\beta_0(n)$ and $\gamma\ge\beta^{-n}$.
+\item[(c)] Let $r>1$. Let $\gamma_-(\beta)$ be the supremum of the $\gamma$ such that type $2$ wins at all $\gamma'\in[0,\gamma]$. Let $\gamma_+(\beta)$ be the infimum of the $\gamma$ such that type $1$ wins at all $\gamma'\ge\gamma$. For all large $\beta$ we have $\gamma_-(\beta)\le\gamma_+(\beta)$, and for every $n$ both are equal to $\Gamma_n(\beta)+O(\beta^{-n-1})$ as $\beta\to\infty$.
+\end{enumerate}
+\end{corollary}
+
+So for large $\beta$ the winner is known outside an interval of values of $\gamma$ whose length is smaller than every power of $1/\beta$. Part (b) is the analogue on the line, for large $\beta$, of Theorem~1.3 of~\cite{LM24}. The constant $\beta_0$ is not computed.
+
+The value $2(r-1)$ has a simple meaning. Suppose that a vacated site is refilled at once by one of its two neighbours, chosen with probabilities proportional to the birth rates. Then a boundary between a long interval of $1$'s and a long interval of $2$'s moves by one site to the right at rate $(1+\gamma/2)/(1+r)$ and to the left at rate $r/(1+r)$. These rates agree at $\gamma=2(r-1)$. In \cref{sec:instant} we show that at this value the process with instantaneous refilling has no winner: from a translation invariant initial law with both types it converges to a mixture of the two constant configurations with two positive weights (\cref{prop:instant}). At finite $\beta$ the short time during which a site is vacant decides, in favour of type $2$.
+
+The next theorem holds for all values of the rates, with $\beta_1,\beta_2>0$ and $\gamma\ge0$ in~\eqref{eq:model} on $\ZZ$ with nearest-neighbour interaction.
+
+\begin{theorem}\label{thm:cluster}
+\begin{enumerate}
+\item[(a)] There is a constant $C$, depending on $\beta_1$, $\beta_2$ and $\gamma$ only, such that for every translation invariant initial law, every interval $I$ of $\ell$ sites and every $t\ge0$ the probability that $I$ contains particles of both types at time $t$ is at most $C\ell/\log(2+t)$.
+\item[(b)] A translation invariant stationary law gives probability $1$ to the configurations with at most one type.
+\item[(c)] Let $\mu$ be any stationary law. With $\mu$-probability $1$ there are no three sites $x<y<z$ such that $x$ and $z$ carry the same type and $y$ carries the other type.
+\end{enumerate}
+\end{theorem}
+
+So on the line, coexistence in the sense of Durrett is excluded for all rates if the stationary law is translation invariant. A stationary law with infinitely many particles of each type would have to consist of configurations with a single interface. In the regimes of \cref{thm:main} it does not exist. For the remaining rates we do not know (see the open problems).
+
+The last result describes a single interface. Let $X_t$ be the position of the rightmost $1$ and $Y_t$ that of the leftmost $2$.
+
+\begin{theorem}\label{thm:brown}
+Let $r>1$, $n\ge1$, $u\in\RR$ and $\gamma=\Gamma_n(\beta)+u\beta^{-n}$. Start with type $1$ on all sites $x\le0$ and type $2$ on all sites $x\ge1$. For every $t_*$, as $\beta\to\infty$, the processes $(\beta^{-n}X_{\beta^{2n}t})_{t\le t_*}$ and $(\beta^{-n}Y_{\beta^{2n}t})_{t\le t_*}$ converge jointly in law, both to the same process
+\[
+ \frac{u}{2(1+r)}\,t+\sqrt{\frac{2r}{1+r}}\;W_t ,
+\]
+where $W$ is a standard Brownian motion.
+\end{theorem}
+
+For example, at $\gamma=2(r-1)$ we have $n=1$ and $u=-6(r-1)$, and the drift is $-3(r-1)/(1+r)$.
+
+\subsection{Method and related work}
+Durrett~\cite[Problem~1]{Dur09} also asked whether, for $\gamma=0$ and unequal death rates, the type with the larger ratio of birth to death rate wins. In~\cite{Shm26} we showed that this fails on $\ZZ$. At equal ratios the speed of the interface vanishes to third order in $1/\beta$ and is of order $\beta^{-4}$. The method there has three parts. One corrects the position of the interface by functions of the nearby gaps, so that its drift is constant up to a small error. A block construction turns the sign of the drift into a winner. The order of the particles on the line then gives a cleared interval. We use the same method. With inhibition the death rate of the particle at the interface depends on whether the interface gap is closed, and the first correction is already of order $\beta^{-1}$. New here are the expansion of the dividing value to all orders, the uniformity in $\gamma$ and $r$, the limit law, and \cref{thm:cluster,thm:brown}.
+
+For $\gamma=0$ and equal rates, tightness of the interface was proved by Valesin~\cite{Val10} and convergence to Brownian motion by Mountford and Valesin~\cite{MV16}. For $\gamma=0$ and two supercritical birth rates, which may differ, Alvarenga and Valesin~\cite[Theorems~4 and~5]{AV26} prove tightness and a central limit theorem. Another model of allelopathy, with frozen sites, is due to Lanchier~\cite{Lan05}. Iwasa, Nakamaru and Levin~\cite{INL98} studied the present model by pair approximation and simulation.
+
+\Cref{sec:graph} contains the graphical representation. In \cref{sec:front} we correct the front and prove \cref{thm:coeff}. \Cref{sec:block} has the estimate for one block, and \cref{sec:proof} the proofs of \cref{thm:main,cor:main}. \Cref{thm:cluster,thm:brown} are proved in \cref{sec:cluster,sec:brown}.
+
+\section{Graphical representation}\label{sec:graph}
+We use the construction of Harris~\cite{Har78}. All Poisson processes below are independent. At each site there is a process of \emph{death marks} of rate $1$. For each ordered pair $(z,x)$ of neighbours there are three processes: \emph{common arrows} of rate $\beta/2$, \emph{extra arrows} of rate $(r-1)\beta/2$, and \emph{inhibition marks} of rate $\gamma/2$. Their target is $x$. They act as follows.
+\begin{itemize}
+\item A death mark at $x$ makes $x$ vacant.
+\item At a common arrow from $z$ to $x$, if $x$ is vacant, $x$ takes the state of $z$.
+\item At an extra arrow from $z$ to $x$, if $x$ is vacant and $z$ carries type $2$, $x$ takes type $2$.
+\item At an inhibition mark from $z$ to $x$, if $z$ carries type $1$ and $x$ carries type $2$, $x$ becomes vacant.
+\end{itemize}
+This gives the rates~\eqref{eq:model}. We take the inhibition marks for different $\gamma$ from one Poisson process on $[0,\infty)\times[0,\infty)$, keeping the points whose second coordinate is at most $\gamma/2$. So the marks increase with $\gamma$. For $\beta_1>\beta_2$, which is allowed in \cref{thm:cluster}, the extra arrows are reserved for type $1$. In a bounded time interval the line splits almost surely into finite intervals with no arrows and no marks between them, so the process is well defined from every initial configuration.
+
+\begin{lemma}\label{lem:mono}
+Order the states by $2\prec0\prec1$. If $\eta_0\preceq\eta_0'$ sitewise, if $\eta$ and $\eta'$ use the same Poisson processes, and if $\eta$ has parameter $\gamma$ and $\eta'$ has parameter $\gamma'\ge\gamma$, then $\eta_t\preceq\eta_t'$ for all $t$.
+\end{lemma}
+\begin{proof}
+Each mark acts by a map of the states $(a,b)$ of $z$ and $x$ to a new state of $x$. A death mark gives $0$. A common arrow gives $b$ if $b\ne0$ and $a$ if $b=0$. For fixed $a$ the values at $b=2,0,1$ are $2,a,1$, and for $b=0$ the value is $a$, so the map is nondecreasing. An extra arrow changes only $(2,0)$, to $2$. For $a=2$ the values at $b=2,0,1$ are $2,2,1$. For the other $a$ they are $2,0,1$, so the map is nondecreasing in $a$ and in $b$. An inhibition mark changes only $(1,2)$, to $0$. For $a=1$ the values at $b=2,0,1$ are $0,0,1$, and for the other $a$ they are $2,0,1$, so this map is also nondecreasing. It is at least the identity in $b$, so further inhibition marks raise the configuration.
+\end{proof}
+
+The lemma holds for the reversed order as well. It gives comparisons in favour of either type. We say that $\eta'$ is \emph{at least as good for $f$} as $\eta$ if $\{\eta=f\}\subseteq\{\eta'=f\}$ and $\{\eta'=e\}\subseteq\{\eta=e\}$. This relation is preserved by the common Poisson processes, also if $\gamma$ is changed in the direction that favours $f$.
+
+\smallskip
+\noindent\emph{Occupied sites.} Let $C$ be an interval of $\ZZ$. Let $\theta^C$ be the one-type process on $C$ which uses only common arrows inside $C$ and in which every death mark and every inhibition mark with target in $C$ kills. If the occupied set of $\eta$ contains $\theta^C$ at some time, then it does so at all later times. The death rate of $\theta^C$ is $1+\gamma$ at each site.
+
+\smallskip
+\noindent\emph{One-type processes.} The process $\zeta^f$ uses the arrows usable by $f$ and the death marks, and starts from all sites occupied. Let $\zeta^{f,s}$ be the same process started from all sites occupied at time $s$. Then $\{\eta_t=f\}\subseteq\{\zeta^f_t=f\}\subseteq\{\zeta^{f,s}_t=f\}$ for $t\ge s$.
+
+\smallskip
+\noindent\emph{The word.} Delete the vacant sites of a configuration and read the types from left to right. A death deletes a letter. If $x$ is vacant and receives a birth from its neighbour $z$, there is no particle between $z$ and $x$, so the letter of $z$ is doubled. Hence, if at some time all particles between two particles of type $f$ have type $f$, then this remains true at all later times.
+
+\begin{lemma}\label{lem:hull}
+Let $\xi$ be the process started at time $s$ from type $f$ on a finite interval and type $e$ elsewhere. For $t\ge s$, if $\xi_t$ has a particle of type $f$, let $[\ell_t,\rho_t]$ be the smallest interval containing all of them. Then $\xi_t=\zeta^{f,s}_t$ on $[\ell_t,\rho_t]$.
+\end{lemma}
+\begin{proof}
+The interval changes finitely often in bounded time, and at time $s$ the claim holds. Consider a mark after which there is still an $f$. By the word property there is no $e$ in $[\ell_t,\rho_t]$. A death mark in the interval acts in the same way in both processes, and at an end point it can only shrink the interval. An inhibition mark can kill a $2$ in the interval only if a neighbour carries type $1$. If $f=2$ this neighbour lies outside, so the mark kills an end point and the interval shrinks. If $f=1$ it has no effect inside the interval. An arrow whose source and target are both in the interval acts in the same way in both processes. An arrow from outside can only point to an end point, which is occupied. An arrow from an end point to the outside either has no effect on $\xi$, or it adds the target to the interval, and then the target is occupied in both processes.
+\end{proof}
+
+\section{The corrected front}\label{sec:front}
+\subsection{One interface}
+In this section all particles of type $1$ are to the left of all particles of type $2$. Let $P_1>P_2>\cdots$ be the positions of the $1$'s and $Q_1<Q_2<\cdots$ those of the $2$'s, so $X=P_1$ and $Y=Q_1$. The gaps are
+\[
+ a_i=P_i-P_{i+1}-1,\qquad h=Y-X-1,\qquad b_i=Q_{i+1}-Q_i-1\qquad(i\ge1).
+\]
+Put
+\[
+ k=1+\frac\gamma2,\qquad p=\frac1{1+r},\qquad q=\frac r{1+r},\qquad \kappa=\kappa(h)=\begin{cases}k&h=0,\\1&h>0.\end{cases}
+\]
+The only $2$ that can have a neighbour of type $1$ is $Q_1$, so $Q_1$ dies at rate $\kappa$ and all other particles die at rate $1$. We write the generator, acting on functions of finitely many gaps, as $\cL=\beta U+V$. Here $U$ contains the births, with rate $\frac12$ for each pair of a $1$ and a vacant neighbour and rate $\frac r2$ for each pair of a $2$ and a vacant neighbour. The operator $V$ contains the deaths. The effect on the gaps is as follows.
+\begin{itemize}
+\item If $a_i>0$, the births of $P_i$ and $P_{i+1}$ into this gap replace the entry $a_i$ by $0,a_i-1$ and by $a_i-1,0$, each at rate $\frac12$. The same holds for $b_i>0$, at rate $\frac r2$ each. If $h>0$, then $h$ becomes $h-1$, and a new gap $0$ is inserted before $a_1$ at rate $\frac12$ or before $b_1$ at rate $\frac r2$.
+\item The death of $P_1$ removes $a_1$ and changes $h$ to $h+1+a_1$. The death of $P_{i+1}$ replaces $a_i,a_{i+1}$ by $a_i+a_{i+1}+1$. The deaths of $Q_1$ and $Q_{i+1}$ act in the same way on the other side.
+\end{itemize}
+We write $\mathbf 0$ for the state in which all gaps are $0$. Let
+\begin{equation}\label{eq:Z}
+ Z=qX+p(Y-1)=X+ph .
+\end{equation}
+If $h>0$, a birth from $X$ increases $Z$ by $q$ and a birth from $Y$ decreases it by $p$. Since $\frac12q=\frac r2p$, we have $UZ=0$. The deaths of $X$ and $Y$ change $Z$ by $-q(1+a_1)$ and by $p(1+b_1)$. Hence $\cL Z=F_0$ with
+\begin{equation}\label{eq:F0}
+ F_0=p\,\kappa\,(1+b_1)-q\,(1+a_1).
+\end{equation}
+
+\subsection{The recursion}
+For a function $F$ of finitely many gaps let
+\[
+ RF(\omega)=\int_0^\infty\bigl(\EE^U_\omega F(\omega_t)-F(\mathbf 0)\bigr)dt,
+\]
+where $\omega_t$ is the pure-birth process with generator $U$ started from $\omega$. Define
+\begin{equation}\label{eq:rec}
+ F_{j+1}=V\,RF_j,\qquad c_j(r,k)=F_j(\mathbf 0)\qquad(j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+\begin{enumerate}
+\item[(a)] $RF_j$ and $F_j$ are well defined and depend only on $h$ and on $a_i,b_i$ with $i\le j+1$. Moreover $U\,RF_j=-(F_j-c_j)$ and $RF_j(\mathbf 0)=0$.
+\item[(b)] For each $G$ and each compact set of values $(r,k)\in(0,\infty)^2$, the functions $RF_j$ and $F_j$ are bounded on the states in which $h$ and the gaps $a_i,b_i$, $i\le j+2$, are at most $G$.
+\item[(c)] For each state, $F_j$ and $RF_j$ are polynomials in $k$. Their coefficients are rational functions of $r$, with denominators that are products of $1+r$ and of linear forms $n_1+n_2r$ with integers $n_1,n_2\ge0$, not both $0$.
+\item[(d)] For every $n\ge0$ the corrected front $\hat Z_n=Z+\sum_{j=0}^n\beta^{-j-1}RF_j$ satisfies
+\begin{equation}\label{eq:drift}
+ \cL\hat Z_n=\sum_{j=0}^n\beta^{-j}c_j(r,k)+\beta^{-n-1}F_{n+1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $F$ depend only on $h$ and on $a_i,b_i$ with $i\le l$. Under pure births no particle is removed. New particles are inserted between old ones. Hence the first $l+1$ particles on each side always lie in the interval between the initial positions of $P_{l+1}$ and $Q_{l+1}$. The configuration in this interval evolves without influence from outside. So the gaps $(a_1,\dots,a_l,h,b_1,\dots,b_l)$ form a Markov chain under $U$. Each jump fills a vacant site in this interval, and as long as one of these gaps is positive the total rate is at least $\frac12\min(1,r)$. After finitely many jumps all of them are $0$. Therefore $RF$ is defined, depends on the same gaps, and satisfies $U\,RF=-(F-F(\mathbf 0))$ by the first-step equation. The death of a particle $P_i$ or $Q_i$ with $i\ge l+2$ does not change these gaps. After the death of one of the others, they are functions of $h$ and of the first $l+1$ gaps on each side. So $V\,RF$ depends on $h$ and on $a_i,b_i$ with $i\le l+1$. Since $F_0$ depends on $a_1,h,b_1$, induction gives (a).
+
+The value of $RF(\omega)$ is obtained by the first-step equation
+\begin{equation}\label{eq:first}
+ RF(\omega)=\frac{F(\omega)-F(\mathbf 0)+\sum_{\omega'}U(\omega,\omega')\,RF(\omega')}{\sum_{\omega'}U(\omega,\omega')} ,
+\end{equation}
+where the sums are over the states reached from $\omega$ by one birth. The denominator is $\frac12(n_1+n_2r)$, where $n_1$ and $n_2$ count the possible births of the two types. Births do not enlarge gaps, and one death produces a gap of at most $2G+1$ out of gaps bounded by $G$. So for each $j$ only finitely many states enter, and (b) and (c) follow by induction. By (a), $\cL(\beta^{-j-1}RF_j)=-\beta^{-j}(F_j-c_j)+\beta^{-j-1}F_{j+1}$. Summation over $j\le n$ and $\cL Z=F_0$ give (d).
+\end{proof}
+
+The identity~\eqref{eq:drift} holds in every state. No stationary law of the gaps is used.
+
+\subsection{The dividing series}\label{sec:series}
+\begin{lemma}\label{lem:series}
+We have $c_0(r,k)=(k-r)/(1+r)$, and $c_j(1,1)=0$ for all $j$. There is a unique formal power series $\chi(x)=\sum_{j\ge0}\chi_jx^j$ with $\chi_0=r$ and $\sum_{j\ge0}x^jc_j(r,\chi(x))=0$. The $\chi_j$ are rational functions of $r$ without poles in $(0,\infty)$, and $\chi_j(1)=0$ for $j\ge1$. Put
+\[
+ g_0=2(r-1),\qquad g_j=2\chi_j\quad(j\ge1).
+\]
+For $n\ge1$, real $u$ and $\gamma=\Gamma_n(\beta)+u\beta^{-n}$ we have
+\begin{equation}\label{eq:sign}
+ \sum_{j=0}^n\beta^{-j}c_j(r,k)=\frac{u}{2(1+r)}\beta^{-n}+O(\beta^{-n-1}),
+\end{equation}
+uniformly for $r$ in a compact subset of $(0,\infty)$ and $u$ in a bounded set.
+\end{lemma}
+\begin{proof}
+From~\eqref{eq:F0}, $c_0=pk-q=(k-r)/(1+r)$. For $r=k=1$ the reflection that exchanges $a_i$ with $b_i$ commutes with $U$ and $V$ and changes the sign of $F_0$. So all $F_j$ are odd under it, and $c_j(1,1)=0$.
+
+The coefficient of $x^j$ in $\sum_ix^ic_i(r,\chi(x))$ is $\chi_j/(1+r)$ plus a polynomial in $\chi_1,\dots,\chi_{j-1}$, whose coefficients are derivatives $\partial_k^lc_i(r,r)$ with $1\le i\le j$. This determines $\chi_j$. By \cref{lem:rec}(c) there are no poles in $(0,\infty)$. For $r=1$ the constant series $\chi=1$ is a solution, so $\chi_j(1)=0$ for $j\ge1$. Finally $k=1+\gamma/2=\sum_{j\le n}\chi_j\beta^{-j}+\frac u2\beta^{-n}$. The term $\frac u2\beta^{-n}$ changes $c_0$ by $\frac{u}{2(1+r)}\beta^{-n}$ and changes $\beta^{-j}c_j$ with $j\ge1$ by $O(\beta^{-n-1})$. Without it the sum is $O(\beta^{-n-1})$ by the choice of $\chi$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:coeff}}{Theorem 3}}\label{sec:coeff}
+Write $\psi=RF_0$. A state with few vacancies is described by its positive gaps.
+
+\smallskip
+\noindent\emph{First order.} One death leads from $\mathbf 0$ to a state with a single vacancy. If this vacancy is in the gap $h$, $a_i$ or $b_i$, it is filled at rate $\frac{1+r}2$, $1$ or $r$, respectively. By~\eqref{eq:F0} and~\eqref{eq:first},
+\begin{equation}\label{eq:psi1}
+ \psi(h{=}1)=-\frac{2(k-1)}{(1+r)^2},\qquad \psi(a_1{=}1)=-\frac r{1+r},\qquad \psi(b_1{=}1)=\frac{k}{r(1+r)},
+\end{equation}
+and $\psi=0$ if the vacancy is in $a_i$ or $b_i$ with $i\ge2$. From $\mathbf 0$ the state $h=1$ is reached at rate $1+k$, and the states $a_1=1$ and $b_1=1$ at rate $1$ each. Hence
+\begin{equation}\label{eq:c1}
+ c_1(r,k)=\frac{1}{1+r}\Bigl(\frac kr-r\Bigr)-\frac{2(k^2-1)}{(1+r)^2},\qquad c_1(r,r)=-\frac{3(r-1)}{1+r}.
+\end{equation}
+So $\chi_1=-(1+r)c_1(r,r)=3(r-1)$ and $g_1=6(r-1)$.
+
+\smallskip
+\noindent\emph{Second order.} For $c_2(r,r)$ we need $RF_1$ in the states with one vacancy, at $k=r$. By~\eqref{eq:first} it is $F_1-c_1$ divided by the filling rate, and $F_1=V\psi$ requires $\psi$ in the states with two vacancies. These values are in \cref{tab:c2}. Each entry follows from~\eqref{eq:first} and~\eqref{eq:psi1}. For example, in the state $a_1=h=1$ we have $F_0-c_0=p(1-k)-q$. The gap $a_1$ is filled at rate $1$, which leads to $h=1$. The gap $h$ is filled at rate $\frac12$ by type $1$, which leads to a state with $\psi=0$, and at rate $\frac r2$ by type $2$, which leads to $a_1=1$. The other states with two vacancies have the value of $\psi$ of the state in which the vacancies in $a_i,b_i$ with $i\ge2$ are filled. The states with one vacancy in $a_i$ or $b_i$ with $i\ge3$ have $RF_1=0$ by \cref{lem:rec}(a).
+
+\begin{table}[t]
+\centering
+\caption{Values at $k=r$ used for $c_2(r,r)$. The last column is the rate at which the state is reached from $\mathbf 0$ by one death.}\label{tab:c2}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}ll@{\qquad}lll@{}}
+\toprule
+two vacancies & $\psi$ & one vacancy & $RF_1$ & rate\\
+\midrule
+$h=2$ & $-\dfrac{4(r-1)}{(1+r)^2}$ & $h=1$ & $\dfrac{4(3r^4+4r^3-17r^2+4r+6)}{(1+r)^3(3r+1)(r+3)}$ & $1+r$\\
+$a_1=h=1$ & $-\dfrac{r^3+5r^2+6r-6}{(1+r)^2(r+3)}$ & $a_1=1$ & $\dfrac{3r^3+2r^2-5r+12}{2(1+r)^2(r+3)}$ & $1$\\
+$b_1=h=1$ & $\dfrac{-6r^2+7r+5}{(1+r)^2(3r+1)}$ & $b_1=1$ & $\dfrac{-18r^3-3r^2+4r+5}{2r(1+r)^2(3r+1)}$ & $1$\\
+$a_1=2$ & $-\dfrac{5r}{2(1+r)}$ & $a_2=1$ & $-\dfrac{r(5r+13)}{2(1+r)(r+3)}$ & $1$\\
+$b_1=2$ & $\dfrac{5}{2(1+r)}$ & $b_2=1$ & $\dfrac{3(5r+1)}{2r(1+r)(3r+1)}$ & $1$\\
+$a_1=b_1=1$ & $-\dfrac{r-1}{1+r}$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sum of the products of the last two columns is
+\begin{equation}\label{eq:c2}
+ c_2(r,r)=\frac{(r-1)(3r^2-13r-4)}{r(1+r)^2}.
+\end{equation}
+By~\eqref{eq:c1}, $\partial_kc_1(r,r)=\frac1{r(1+r)}-\frac{4r}{(1+r)^2}$. So
+\begin{align*}
+ \chi_2&=-(1+r)\bigl(\chi_1\,\partial_kc_1(r,r)+c_2(r,r)\bigr)\\
+ &=-\frac{(r-1)\bigl(3+3r-12r^2+3r^2-13r-4\bigr)}{r(1+r)}=\frac{(r-1)(9r+1)}r ,
+\end{align*}
+which gives $g_2$.
+
+\smallskip
+\noindent\emph{Third order.} The coefficient of $x^3$ in $\sum_jx^jc_j(r,\chi(x))$ is
+\[
+ \frac{\chi_3}{1+r}+\chi_2\,\partial_kc_1(r,r)+\frac{\chi_1^2}2\,\partial_k^2c_1(r,r)+\chi_1\,\partial_kc_2(r,r)+c_3(r,r),
+\]
+and $\partial_k^2c_1=-4/(1+r)^2$. The two remaining quantities are
+\begin{equation}\label{eq:c3}
+\begin{aligned}
+ \partial_kc_2(r,r)&=\frac{13r^4-19r^3-13r^2+5r+2}{r^2(1+r)^3},\\
+ c_3(r,r)&=-\frac{(r-1)(153r^6+153r^5-623r^4+1158r^3+1619r^2+705r+99)}{4r^2(1+r)^3(r+3)(3r+1)}.
+\end{aligned}
+\end{equation}
+Inserting them and solving for $\chi_3=g_3/2$ gives the formula of the theorem. The identities~\eqref{eq:c3} are the result of a finite computation with exact arithmetic in the field $\mathbb Q(r,k)$. By \cref{lem:rec}(a), $c_3$ involves only $h$ and the gaps $a_i,b_i$ with $i\le4$. Since every death adds one vacancy and every birth removes one, the evaluation of~\eqref{eq:rec} and~\eqref{eq:first} from $\mathbf 0$ visits only states with at most three vacancies. The program \texttt{coefficients.py}, distributed with this paper, performs this recursion and returns $c_0,\dots,c_3$ as elements of $\mathbb Q(r,k)$. It also confirms~\eqref{eq:c1}, \eqref{eq:c2} and the entries that lead to them. \qed
+
+\smallskip
+We made two further checks. The program \texttt{check\_forward.py} computes the coefficients in another way. It records the vacant sites as seen from $X$, expands the stationary law of this process formally in powers of $1/\beta$, and takes the mean speed of $X$ itself in place of the drift of $Z$. At five pairs $(r,k)$ of rational numbers it returns the same exact values of $c_0,\dots,c_3$. The program \texttt{check\_finite\_A.py} solves numerically for the stationary law of a truncated system of gaps. For $r=2$, $\beta=512$ and $\gamma=\Gamma_2(\beta)$ it gives $\beta^3$ times the speed of the interface as $-9.890$. The predicted value is $-g_3/(2(1+r))=-9.870$. These checks are not part of the proof.
+
+\section{One block}\label{sec:block}
+Fix $n\ge1$, $\eps\in(0,1]$ and $\bar r\ge1$. We take $r\in[1,\bar r]$ and
+\begin{equation}\label{eq:gammastar}
+ \gamma=\Gamma_n(\beta)+\eps\beta^{-n}\ \text{ and } f=1,\qquad\text{or}\qquad \gamma=\Gamma_n(\beta)-\eps\beta^{-n}\ge0\ \text{ and } f=2 .
+\end{equation}
+All constants $C$ below, and the bounds on $\beta$, depend only on $n$, $\eps$ and $\bar r$, and on the number $K$ when this is said. Since $g_j(1)=0$ for all $j$, we have $\Gamma_n(\beta)=(r-1)(2+O(1/\beta))$. So $0\le\gamma\le2\bar r$ for large $\beta$. Put
+\[
+ m=n+2,\qquad H=m^2,\qquad v=\frac{\eps}{2(1+r)},\qquad L=\lfloor K\beta^n\rfloor,\qquad T=\Bigl\lceil \frac{3K\beta^{2n}}v\Bigr\rceil .
+\]
+The number $K\ge1$ is chosen in \cref{prop:block}. A configuration on an interval is \emph{dense} if every $m$ consecutive sites contain a particle. For $x\in\ZZ$ let
+\[
+ I(x)=[x-4L,x+4L],\qquad \Lambda(x)=[x-10L,x+10L],\qquad J(x)=[x-3L,x+3L].
+\]
+A \emph{seed} at $x$ is a dense configuration on $I(x)$ without particles of type $e$. The \emph{pinned process} started from a seed $\sigma$ at time $s$ is the process on $\Lambda(x)$ which starts from $\sigma$ on $I(x)$ and from type $e$ on the rest of $\Lambda(x)$. All sites outside $\Lambda(x)$ carry type $e$ at all times. It is a function of $\sigma$ and of the marks and arrows with targets in $\Lambda(x)$. By \cref{lem:mono}, a process $\eta$ which agrees with $\sigma$ on $I(x)$ at time $s$ is, on $\Lambda(x)$, at least as good for $f$ as the pinned process.
+
+Partition $\Lambda(x)$ into intervals, called \emph{cells}, of lengths between $H$ and $2H$. If no cell is vacant, every run of vacant sites in $\Lambda(x)$ is shorter than $4H$.
+
+\begin{lemma}\label{lem:cells}
+Fix $K$. The probability that some cell is entirely vacant in the pinned process at some time in $[s,s+T]$ tends to $0$ as $\beta\to\infty$, uniformly over the seeds.
+\end{lemma}
+\begin{proof}
+Let $C$ be a cell with $N$ sites, and let $N_t$ be the number of particles of the process $\theta^C$ of \cref{sec:graph}, started at time $s$ from the occupied sites in $C$. The initial configuration on $\Lambda(x)$ is dense, so $N_s\ge\lfloor H/m\rfloor=m$. While $1\le N_t<N$, some particle has a vacant neighbour in $C$. So $N_t$ increases at rate at least $\beta/2$ and decreases at rate at most $2H(1+\gamma)$. By comparison with a random walk and the gambler's ruin formula, the probability to reach $0$ before $N$ from $j$ is at most $D^j$ with $D\le C/\beta$. The expected number of departures from $N$ during $[s,s+T]$ is at most $2H(1+\gamma)T$. Hence $\theta^C$ dies out during $[s,s+T]$ with probability at most $D^m+2H(1+\gamma)TD^{N-1}$. There are at most $21L$ cells. Since $m=n+2$ and $N-1\ge H-1=n^2+4n+3>3n$, the sum over the cells is at most a constant times $\beta^{n}\beta^{-n-2}+\beta^{3n}\beta^{-(H-1)}$, which tends to $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:refill}
+Fix $K$. The probability that no cell is vacant during $[s,s+T]$ and that the pinned process is not dense on $[x-6L,x+6L]$ at time $s+T$ tends to $0$ as $\beta\to\infty$, uniformly over the seeds.
+\end{lemma}
+\begin{proof}
+Let $D_0=4m(n+1)$ and $\tau_0=D_0\beta^{-1}\log\beta$. Divide the last $\tau_0$ units of time into $m$ intervals $I_1,\dots,I_m$ of equal length. Fix $m$ consecutive sites in $[x-6L,x+6L]$, call this set $B$, and let $B'$ be the set of sites at distance at most $4H$ from $B$. Death and inhibition marks with target in $B'$ arrive at rate $(1+\gamma)|B'|$. The probability of $m$ or more of them in the last $\tau_0$ units of time is at most $C\tau_0^m$. If there are fewer, one of the intervals, say $I_i$, has none.
+
+For $y\in B$ and $|z-y|<4H$ consider the common arrows along the path from $z$ to $y$, in this order. The time needed for such a sequence is a sum of fewer than $4H$ independent exponential variables of rate $\beta/2$. So the sequence does not occur within $I_i$ with probability at most $2^{4H}e^{-\beta\tau_0/(4m)}=2^{4H}\beta^{-(n+1)}$. Suppose that all these sequences occur in $I_i$. At the beginning of $I_i$ each $y\in B$ has a particle at distance less than $4H$, because no cell is vacant. No particle in $B'$ dies during $I_i$, so $y$ is occupied at the end of $I_i$. After that at most $m-1$ sites of $B$ can become vacant, so $B$ is not vacant at time $s+T$.
+
+There are at most $13L$ choices of $B$ for large $\beta$, so the probability in question is at most a constant times $\beta^n(\beta^{-1}\log\beta)^{n+2}+\beta^n\beta^{-n-1}$.
+\end{proof}
+
+Consider the pinned process started from the seed $\sigma$ at $x$ at time $s$. Let $\cS(x,s,\sigma)$ be the event that the following three statements hold.
+\begin{enumerate}
+\item[(i)] No cell of $\Lambda(x)$ is vacant during $[s,s+T]$.
+\item[(ii)] There is no particle of type $e$ in $J(x)$ during $[s,s+T]$.
+\item[(iii)] At time $s+T$ the configuration is dense on $[x-6L,x+6L]$ and has no particle of type $e$ there.
+\end{enumerate}
+On this event every cell contained in $J(x)$ contains a particle of type $f$ during $[s,s+T]$. At time $s+T$ the pinned process has a seed at $x+jL$ for $|j|\le2$.
+
+\begin{proposition}\label{prop:block}
+For every $\eps_1>0$ there are $K$ and $\beta_1$ such that $\PP(\cS(x,s,\sigma))\ge1-\eps_1$ for all $\beta\ge\beta_1$, all $r\in[1,\bar r]$ and all $x$, $s$, $\sigma$.
+\end{proposition}
+\begin{proof}
+Let $x=0$ and $s=0$. By the word property the particles of type $f$ form one block among the particles. There are two interfaces, one at each end of the block. Consider one of them. After a reflection of the line, if necessary, type $1$ is to the left of it, and we define $X$, $Y$ and $\hat Z_n$ as in \cref{sec:front}. Let $\tau$ be the minimum of $T$, of the first time at which a cell is vacant, and of the first time at which one of the two particles next to an interface has a distance from $0$ outside $[3L,8L]$. Before $\tau$ all vacant runs are shorter than $4H$. So the first $n+3$ particles on each side of an interface are within $4H(n+3)$ of it, and for large $\beta$ they are away from the pinned sites and from the other interface. Therefore the generator of the pinned process, applied to $\hat Z_n$, is given by~\eqref{eq:drift}. By \cref{lem:rec}(b) and~\eqref{eq:sign} with $u=\pm\eps$ it is equal to
+\begin{equation}\label{eq:pm}
+ \pm v\beta^{-n}+O(\beta^{-n-1}),
+\end{equation}
+with the sign $+$ for $f=1$ and $-$ for $f=2$. In both cases the block of $f$'s grows at this end.
+
+Let $M_t$ be the martingale $\hat Z_n(t\wedge\tau)-\hat Z_n(0)-\int_0^{t\wedge\tau}\cL\hat Z_n\,ds$. Its predictable quadratic variation is the integral up to $\tau$ of the sum of the rates of the jumps of $\hat Z_n$ times their squares. Deaths of $X$ and $Y$ change $Z$ by at most $4H$ and have total rate at most $2+\gamma$. Births change $Z$ by at most $1$. They have rate at most $\beta(1+r)/2$, and they change $Z$ only if $h>0$. The jumps of $\hat Z_n-Z$ are at most $C/\beta$ and have total rate at most $C\beta$. So the sum is at most $C(1+\beta\one_{h>0})$. The interface gap $h$ grows by at most $4H$ at each death of $X$ and $Y$, and it decreases by $1$ at rate $\beta(1+r)/2$ if $h>0$. Since $0\le h$ and $h(0)\le m$,
+\begin{equation}\label{eq:hbound}
+ \frac{(1+r)\beta}2\,\EE\int_0^\tau\one_{h>0}\,ds\le m+4H(2+\gamma)T .
+\end{equation}
+Hence $\EE M_T^2\le C_1(T+1)$, where $C_1$ does not depend on $K$. By Doob's inequality
+\[
+ \PP\Bigl(\sup_{t\le T}|M_t|>\frac L4\Bigr)\le\frac{64\,C_1(T+1)}{L^2}\le\frac{C_2}{K}
+\]
+for all large $\beta$.
+
+Suppose that $|M_t|\le L/4$ for both interfaces and that no cell is vacant up to time $T$. The error in~\eqref{eq:pm}, integrated up to $T$, is $O(\beta^{n-1})$, where the constant depends on $K$. The differences between $X$, $Y$ and $\hat Z_n$ are bounded, also at time $\tau$. So for large $\beta$ the outward displacement of $X$ and $Y$ at time $t\le\tau$ differs from $v\beta^{-n}t$ by at most $L/3$. Here $v\beta^{-n}T$ is between $3L$ and $3L+4$. The initial distance of $X$ and $Y$ from $0$ is between $4L-m$ and $4L+1$. It follows that up to time $\tau$ these distances are in $[3.6L,7.4L]$, so $\tau=T$. The block of $f$'s contains $[-3.6L,3.6L]$ during $[0,T]$, which gives (ii). At time $T$ it contains $[-6.6L,6.6L]$, so there is no $e$ in $[-6L,6L]$. The probability that $\cS$ fails is therefore at most $2C_2/K$ plus the probabilities in \cref{lem:cells,lem:refill}. Choose $K$ and then $\beta_1$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main,cor:main}}{Theorem 2 and Corollary 4}}\label{sec:proof}
+\subsection{From blocks to percolation}
+We keep the setting~\eqref{eq:gammastar}. Fix $x_0\in\ZZ$ and a time $s$. Let $\xi$ be the process started at time $s$ from type $f$ on $I(x_0)$ and type $e$ elsewhere. For $i\in\ZZ$ and $j\ge0$ let $s_j=s+jT$. Let $\sigma(i,j)$ be the configuration of $\xi$ on $I(x_0+iL)$ at time $s_j$ if this is a seed, and the configuration with all sites of type $f$ otherwise. Define the flags
+\[
+ \phi(i,j)=\one\bigl\{\cS(x_0+iL,s_j,\sigma(i,j))\bigr\}.
+\]
+If $\xi$ has a seed at $x_0+iL$ at time $s_j$ and $\phi(i,j)=1$, then at time $s_{j+1}$ it has seeds at $x_0+(i+l)L$ for $|l|\le2$. During $[s_j,s_{j+1}]$ it has a particle of type $f$ and no particle of type $e$ in $J(x_0+iL)$.
+
+\begin{lemma}\label{lem:perc}
+For every $\rho<1$ there is $\eps_1>0$ such that the following holds if $\PP(\cS(x,s,\sigma))\ge1-\eps_1$ for all $x,s,\sigma$. Let $\phi^\rho$ be a field of independent variables on $\ZZ\times\{0,1,\dots\}$ with $\PP(\phi^\rho(i,j)=1)=\rho$. For every nondecreasing event $E$ which depends on finitely many layers $j$, $\PP(\phi\in E)\ge\PP(\phi^\rho\in E)$. The same holds for a decreasing limit of such events.
+\end{lemma}
+\begin{proof}
+Let $\cF_j$ be generated by the marks and arrows up to time $s_j$. The patterns $\sigma(\cdot,j)$ are $\cF_j$-measurable. Given $\cF_j$, the flag $\phi(i,j)$ is a function of the marks and arrows with targets in $\Lambda(x_0+iL)$ during $(s_j,s_{j+1}]$. These are independent of $\cF_j$, and they are independent for disjoint sets of targets. So, given $\cF_j$, the variables $\phi(\cdot,j)$ have conditional means at least $1-\eps_1$, and two families of them are independent if their indices differ by more than $20$. By the theorem of Liggett, Schonmann and Stacey~\cite[Theorem~0.0]{LSS97} (see also~\cite[Theorem~B26]{Lig99}) there is $\eps_1>0$, depending only on $\rho$, such that the conditional law of $\phi(\cdot,j)$ given $\cF_j$ dominates the product law $\pi_\rho$ on $\{0,1\}^\ZZ$ with density $\rho$.
+
+Let $\Phi$ be a bounded nondecreasing measurable function of the layers $0,\dots,j$. The layers $0,\dots,j-1$ are $\cF_j$-measurable. Hence
+\[
+ \EE\bigl[\Phi(\phi(\cdot,0),\dots,\phi(\cdot,j))\mid\cF_j\bigr]\ge\int\Phi\bigl(\phi(\cdot,0),\dots,\phi(\cdot,j-1),y\bigr)\,\pi_\rho(dy).
+\]
+The right side is a bounded nondecreasing function of the layers $0,\dots,j-1$. Taking expectations and repeating the step for $j-1,\dots,0$ gives the claim for $\Phi=\one_E$. The last statement follows by monotone convergence.
+\end{proof}
+
+Consider paths $(i_0,0),(i_1,1),\dots$ with $i_0=0$ and $i_{j+1}-i_j\in\{1,2\}$ for all $j$. The map $(i,j)\mapsto(2i-3j,j)$ identifies them with the paths of oriented percolation on $\{(i,j):i+j\text{ even}\}$, whose steps are $(\pm1,1)$. For independent open sites of density $\rho$ the probability of an infinite open path from the origin tends to $1$ as $\rho\to1$, by the contour bound~\cite[Section~10, inequality~(1)]{Dur84}. The same holds for paths with steps in $\{-1,-2\}$. An infinite path exists if and only if there are paths of all lengths, so \cref{lem:perc} applies. We fix $\rho$ such that with probability at least $\frac12$ there are open paths of both kinds from $(0,0)$. Then we fix $\eps_1$ by \cref{lem:perc}, and $K$ and $\beta_1$ by \cref{prop:block}.
+
+\begin{proposition}\label{prop:seed}
+Let $\beta\ge\beta_1$. Let $\eta$ be a process with parameters $(r,\beta,\gamma')$, where $\gamma'\ge\gamma$ if $f=1$ and $0\le\gamma'\le\gamma$ if $f=2$. Suppose that at time $s$ all sites of $I(x_0)$ carry type $f$. Given the past up to time $s$, with probability at least $\frac12$ a particle of type $f$ is present at all times $t\ge s$, and
+\[
+ \eta_t(y)=\zeta^f_t(y)\qquad\text{for all }t\ge s\text{ and }|y-x_0|\le\frac LT(t-s)-L .
+\]
+\end{proposition}
+\begin{proof}
+Let $\xi$ be as above, with parameter $\gamma$. By \cref{lem:mono}, $\eta$ is at least as good for $f$ as $\xi$. Suppose that there are infinite paths $(i_j,j)$ and $(i_j',j)$ of the two kinds on which $\phi=1$. At time $s$ there is a seed at $x_0$. By induction $\xi$ has seeds at all points of the two paths. We have $i_j\ge j$ and $i_j'\le-j$. During $[s_j,s_{j+1}]$ the process $\xi$ has particles of type $f$ in $J(x_0+i_jL)$ and in $J(x_0+i_j'L)$ and no particle of type $e$ in these two intervals. By the word property there is no $e$ between them. Every cell contained in $J(x_0+i_jL)$ has a particle of type $f$, and some of these cells are to the right of $x_0+i_jL\ge x_0+jL$. In the same way there are particles of type $f$ to the left of $x_0-jL$. So by \cref{lem:hull}, $\xi_t=\zeta^{f,s}_t$ on $[x_0-jL,x_0+jL]$ for $t\in[s_j,s_{j+1}]$. On this interval
+\[
+ \{\zeta^{f,s}_t=f\}=\{\xi_t=f\}\subseteq\{\eta_t=f\}\subseteq\{\zeta^f_t=f\}\subseteq\{\zeta^{f,s}_t=f\},
+\]
+and $\eta_t$ has no $e$, since $\xi_t$ has none. So $\eta_t=\zeta^f_t$ there. Finally $jL\ge\frac LT(t-s)-L$ for $t\le s_{j+1}$. The flags are independent of the past up to time $s$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 2}}
+The functions $g_j$ were constructed in \cref{lem:series}. It is enough to prove the theorem for $n\ge1$ and $\eps\le1$. Indeed, for $n=0$ the ranges of $\gamma$ in (a) and (b) are, for large $\beta$, contained in those for $n=1$ and $\eps=1$, since $g_1$ is bounded on $[1,\bar r]$. A smaller $\eps$ gives larger ranges.
+
+Let $\beta\ge\beta_1$ and let $\gamma'$ be as in (b) with $f=1$, or as in (a) with $f=2$. In the second case $\Gamma_n(\beta)-\eps\beta^{-n}\ge\gamma'\ge0$. So in both cases \cref{prop:seed} applies to the process $\eta$ with parameter $\gamma'$.
+
+\smallskip
+\noindent\emph{Restart.} Suppose that $\eta_s(x)=f$. Consider the following event for the marks and arrows with target in $I(x)$ during $(s,s+1]$. There is no death or inhibition mark at $x$. During $(s,s+\frac12]$ there are no arrows, and every other site of $I(x)$ has a death mark. During $(s+\frac12,s+1]$ there are no death marks, no inhibition marks and no arrows from outside $I(x)$, and the common arrows $x\to x+1\to\dots\to x+4L$ and $x\to x-1\to\dots\to x-4L$ occur in this order. This event has a probability $\delta>0$ that does not depend on $x$, $s$ and the past. On it all sites of $I(x)$ carry type $f$ at time $s+1$.
+
+\smallskip
+\noindent\emph{Proof of (i).} If $\eta_0(x)=f$, the restart at time $0$ and \cref{prop:seed} at time $1$ show that $\PP(S_f)\ge\delta/2$. If there are infinitely many $f$'s at time $0$, then for each $t$ almost surely one of them has no death or inhibition mark up to time $t$. So $f$ is present at all times.
+
+\smallskip
+\noindent\emph{Proof of (ii).} Let $c=L/(2T)$. Let $E$ be the event that there is $t_0$ with $\eta_t(y)=\zeta^f_t(y)$ for all $t\ge t_0$ and $|y|\le ct$. Let $\cF_i$ be generated by the marks and arrows up to time $i$. If type $f$ is present at time $i$, choose the particle of type $f$ closest to the origin, the left one if there are two. The restart at time $i$ and \cref{prop:seed} at time $i+1$ give $\PP(E\mid\cF_i)\ge\delta/2$, because $c<L/T$. By L\'evy's zero--one law $\PP(E\mid\cF_i)\to\one_E$ almost surely. So on $S_f$ the event $E$ occurs almost surely.
+
+\smallskip
+\noindent\emph{Proof of (iii).} Let $G$ be a bounded function of finitely many sites. By (ii), $\EE[G(\eta_t)\one_{S_f}]-\EE[G(\zeta^f_t)\one_{S_f}]\to0$. Let $U_i=\PP(S_f\mid\cF_i)$, so $\EE|U_i-\one_{S_f}|\to0$ as $i\to\infty$. For $t>i$ the process $\zeta^{f,i}$ is independent of $\cF_i$ and contains $\zeta^f$. The probability that the two differ at a given site at time $t$ is the difference of their densities, which tends to $0$ as $t\to\infty$ because both densities converge to that of $\nu_f$. So $\EE[G(\zeta^f_t)U_i]\to\EE[U_i]\,\nu_f(G)$. Letting $i\to\infty$ we get $\EE[G(\eta_t)\one_{S_f}]\to\PP(S_f)\nu_f(G)$.
+
+On $S_f^c$ let $\sigma_f<\infty$ be the first time without particles of type $f$. After $\sigma_f$ the process $\eta$ is the one-type contact process of type $e$ started from $\eta_{\sigma_f}$. By the complete convergence theorem for the contact process on $\ZZ$~\cite[Chapter~VI]{Lig85} its law, given the past up to $\sigma_f$, converges to $\alpha\nu_e+(1-\alpha)\delta_{\mathbf 0}$, where $\alpha$ is the conditional probability of $S_e$. Integration over $S_f^c$ gives (iii). \qed
+
+\smallskip
+The proof gives $c=L/(2T)\ge c_0\beta^{-n}$ in (ii), where $c_0>0$ depends only on $\eps$ and $\bar r$.
+
+\subsection{Proof of \texorpdfstring{\cref{cor:main}}{Corollary 4}}
+Let $r>1$. By \cref{thm:coeff}, $g_1$, $g_2$ and $g_3$ are positive. For $i\in\{0,1,2\}$ and $\eps=g_{i+1}(r)/2$ we have $\Gamma_i(\beta)=\Gamma_{i+1}(\beta)-2\eps\beta^{-i-1}$. So (a) follows from \cref{thm:main}(a). Part (b) follows from \cref{thm:main}(b) with $\bar r=1$ and $\eps=1$, since $\Gamma_n(\beta)=0$ for $r=1$.
+
+For (c), apply \cref{thm:main} with $n+1$ and $\eps=1$. For large $\beta$ we get $\gamma_-(\beta)\ge\Gamma_{n+1}(\beta)-\beta^{-n-1}$ and $\gamma_+(\beta)\le\Gamma_{n+1}(\beta)+\beta^{-n-1}$. It remains to show that $\gamma_-(\beta)\le\gamma_+(\beta)$ if $\beta$ is so large that the process $\zeta^1$ is supercritical. Otherwise there is a $\gamma$ at which both types win. Start from a configuration with infinitely many particles of each type. By \cref{def:wins}, almost surely $\eta_t(0)=\zeta^1_t(0)$ and $\eta_t(0)=\zeta^2_t(0)$ for all large $t$. The first process takes values in $\{0,1\}$ and the second in $\{0,2\}$, so $\zeta^1_t(0)=0$ for all large $t$. This contradicts $\PP(\zeta^1_t(0)=1)\ge\nu_1(\eta(0)=1)>0$ for all $t$. \qed
+
+\section{All rates: proof of \texorpdfstring{\cref{thm:cluster}}{Theorem 5}}\label{sec:cluster}
+In this section $\beta_1,\beta_2>0$ and $\gamma\ge0$ are arbitrary, and $\beta^*=\max(\beta_1,\beta_2)$. For an interval $I$ let $N(I)$ be the number of changes in the word of the configuration in $I$, that is, the number of pairs of consecutive particles in $I$ of different types. We collect some properties.
+
+(1) If $I$ is the disjoint union of adjacent intervals $I_1$ and $I_2$, then $N(I_1)+N(I_2)\le N(I)\le N(I_1)+N(I_2)+1$. If $z\in I$ is occupied, then $N(I)$ is the sum of the numbers for the two parts of $I$ up to $z$ and from $z$ on, where $z$ belongs to both.
+
+(2) The deletion of a letter and the doubling of a letter do not increase $N(I)$. So $N(I)$ can increase only at a birth into $I$ from outside. Such a birth goes to an end point of $I$ and increases $N(I)$ by at most $1$.
+
+(3) \emph{Erasure.} Let $x<y<z$ be sites in $I$ which carry the types $a,b,a$ with $a\ne b$ at time $t$. Consider the event that during $(t,t+1]$ there is no death mark, inhibition mark or arrow with target $x$ or $z$, no arrow with a target strictly between $x$ and $z$, and at least one death mark at each site strictly between $x$ and $z$. Its probability, given the past, is at least $c_*^{\,z-x+1}$, where
+\[
+ c_*=e^{-(1+\gamma+\beta^*)}(1-e^{-1}).
+\]
+On this event $x$ and $z$ stay occupied and at time $t+1$ the interval between them is vacant. So $N([x,z])$ drops from at least $2$ to $0$.
+
+(4) Suppose that events as in (3) occur for segments $[x_1,z_1],[x_2,z_2],\dots$ in $I$ with $z_i<x_{i+1}$. All their end points stay occupied during $(t,t+1]$. By (1) the number $N(I)$ is, at all these times, the sum of its values on the pieces of $I$ between consecutive end points. No piece except the first and the last is affected by births from outside it, since the end points are occupied. Hence $N(I)$ drops by at least twice the number of segments, up to the increase due to births from outside $I$.
+
+\begin{proof}[Proof of \cref{thm:cluster}(a) and (b)]
+Let the initial law be translation invariant, and let $n_l(t)$ be the expectation of $N([1,l])$ at time $t$. By (1) the sequence $l\mapsto n_l(t)$ is superadditive, so
+\[
+ D(t)=\lim_{l\to\infty}\frac{n_l(t)}l=\sup_{l\ge1}\frac{n_l(t)}l .
+\]
+By (2), $n_l(t+u)\le n_l(t)+\beta^*u$ for $u\ge0$. Divide by $l$ and let $l\to\infty$. This shows that $D$ is nonincreasing.
+
+Let $w\ge3$ and tile a long interval $I$ by intervals of length $w$. In each tile with $N\ge2$ at time $t$ choose, by a fixed rule, three sites as in (3) of types $a,b,a$. By (3) and (4), with $p_w(t)=\PP(N([1,w])\ge2\text{ at time }t)$,
+\[
+ D(t+1)\le D(t)-\frac{2c_*^w}w\,p_w(t).
+\]
+By (1), $wD(t)\le1+n_w(t)$, and $n_w(t)\le1+(w-2)p_w(t)$ because $N([1,w])\le w-1$. So $p_w(t)\ge D(t)-2/w$. The quantity $D(t)-2/w$ is therefore multiplied by at most $1-2c_*^w/w$ in one unit of time as long as it is positive. For integers $j\ge1$
+\[
+ D(j)\le\frac2w+\exp\Bigl(-\frac{2jc_*^w}w\Bigr).
+\]
+For large $j$ take $w=\lfloor\log j/(2\log(1/c_*))\rfloor$. Then $c_*^w\ge j^{-1/2}$, and $D(j)\le C/\log j$. If an interval of $\ell$ sites contains both types, then $N\ge1$ on it. The probability of this is at most $n_\ell(t)\le\ell D(t)$. This proves (a). For a stationary law $D$ is constant, hence $0$, and (b) follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cluster}(c)]
+Let $\mu$ be stationary. For $x\in\ZZ$ let $\varphi^+(x)$ be the $\mu$-probability that $x$ is occupied, that there is a particle to the right of $x$, and that the first one has the type that $x$ does not have. Define $\varphi^-(x)$ in the same way with left in place of right. We claim that
+\begin{equation}\label{eq:avg}
+ \lim_{w\to\infty}\frac1w\sum_{x=y_w+1}^{y_w+w}\varphi^\pm(x)=0
+\end{equation}
+for all choices of $y_w\in\ZZ$. The number of $x\in[y_w+1,y_w+w]$ with the property defining $\varphi^+$ is at most $N([y_w+1,y_w+w])+1$. Let $l\ge1$. Tile $\ZZ$ by intervals of length $l$. By (1) the number $N([y_w+1,y_w+w])$ is at most the sum over the tiles that meet this interval of $N(\text{tile})+1$. Average over the $l$ possible positions of the tiling. This bounds the left side of~\eqref{eq:avg}, before the limit, by
+\[
+ \frac{2}{l}+\frac{C_l}{w}+\frac1l\cdot\frac1w\sum_{x=y_w+1}^{y_w+w}\EE_\mu N([x,x+l-1]),
+\]
+where $C_l$ depends on $l$ only. The law $\mu_w=\frac1w\sum_{x=y_w+1}^{y_w+w}\mu(\cdot+x)$, the average of the translates of $\mu$, is stationary. Every weak limit of a subsequence of $(\mu_w)$ is stationary, because the process has the Feller property, and it is translation invariant. By (b) it gives no mass to configurations with two types. Hence the last average tends to $0$. Since $l$ is arbitrary, \eqref{eq:avg} follows for $\varphi^+$, and by symmetry for $\varphi^-$.
+
+Suppose that there are $x<y<z$ and types $a\ne b$ such that the sites $x,y,z$ carry the types $a,b,a$ with probability $\delta>0$ under $\mu$. Let $I=[x',y']$ contain $[x,z]$. Start from $\mu$. The expectation of $N(I)$ is finite and does not change in time. By (2) an increase of $N(I)$ requires a birth from $x'-1$ to $x'$ or from $y'+1$ to $y'$. A birth from $x'-1$ to the vacant site $x'$ increases $N(I)$ only if the first particle to the right of $x'-1$ has the type that $x'-1$ does not have. So by stationarity the expected increase in one unit of time is at most $\beta^*(\varphi^+(x'-1)+\varphi^-(y'+1))$. By (3) and (4) the expected decrease is at least $2\delta c_*^{\,z-x+1}$. Hence
+\[
+ 2\delta c_*^{\,z-x+1}\le\beta^*\bigl(\varphi^+(x'-1)+\varphi^-(y'+1)\bigr).
+\]
+By~\eqref{eq:avg} we can choose $x'$ and $y'$ with $x'\to-\infty$ and $y'\to\infty$ such that the right side tends to $0$. This contradicts $\delta>0$.
+\end{proof}
+
+\section{The Brownian limit: proof of \texorpdfstring{\cref{thm:brown}}{Theorem 6}}\label{sec:brown}
+Let $m=n+2$ and $H=m^2$ as before, and put $S=\beta^{2n}$. Constants $C$ may depend on $r$, $n$, $u$ and $t_*$.
+
+\subsection{Localisation}
+Let $\Lambda=[-\beta^{3n},\beta^{3n}]\cap\ZZ$, divided into cells of lengths between $H$ and $2H$. Initially all cells are full. As in the proof of \cref{lem:cells}, the probability that a cell is vacant at some time before $t_*S$ is at most $C\beta^{3n}\,t_*S\,(C/\beta)^{H-1}$. This tends to $0$, since $H-1-5n=n^2-n+3>0$. Let $\tau$ be the first time at which a cell is vacant or $X$ or $Y$ leaves $[-\beta^{3n}/2,\beta^{3n}/2]$. Before $\tau$ all vacant runs in $\Lambda$ are shorter than $4H$. In this time $Y$ increases only at its deaths, by at most $4H$, and $X$ decreases only at its deaths, by at most $4H$. The number of these deaths before $t_*S$ is at most a Poisson variable with mean $(2+\gamma)t_*S$. Since $X<Y$ and $S=\beta^{2n}$, the probability that $X$ or $Y$ leaves $[-\beta^{3n}/2,\beta^{3n}/2]$ before a cell is vacant and before $t_*S$ tends to $0$. Hence $\PP(\tau\le t_*S)\to0$.
+
+\subsection{The drift and the variance}
+By~\eqref{eq:drift}, \eqref{eq:sign} and \cref{lem:rec}(b), before $\tau$
+\[
+ \cL\hat Z_n=\frac{u}{2(1+r)}\beta^{-n}+O(\beta^{-n-1}).
+\]
+So $\beta^{-n}\int_0^{St\wedge\tau}\cL\hat Z_n\,ds$ converges to $\frac{u}{2(1+r)}t$, uniformly for $t\le t_*$, in probability. Let $M$ be the martingale part of $\hat Z_n(\cdot\wedge\tau)$. We show that
+\begin{equation}\label{eq:bracket}
+ \sup_{t\le t_*}\Bigl|\frac1S\langle M\rangle_{St}-2qt\Bigr|\to0\quad\text{in probability.}
+\end{equation}
+
+Consider first the martingale part of $Z$ itself. By the jumps computed before~\eqref{eq:F0}, its bracket has the rate
+\[
+ A_1+\frac{\beta q}2\one_{h>0},\qquad A_1=q^2(1+a_1)^2+p^2\kappa(1+b_1)^2,
+\]
+because $\frac12q^2+\frac r2p^2=\frac12q^2+\frac12pq=\frac q2$. For the gap $h$ we have
+\begin{equation}\label{eq:Lh}
+ \cL h=A_2-\frac{(1+r)\beta}2\one_{h>0},\qquad A_2=(1+a_1)+\kappa(1+b_1).
+\end{equation}
+Hence $\frac{\beta q}2\one_{h>0}=pq(A_2-\cL h)$, and the bracket of the martingale part of $Z$ is the integral of $A_1+pqA_2-pq\,\cL h$. As in~\eqref{eq:hbound}, $\EE\int_0^{t_*S\wedge\tau}\beta\one_{h>0}\,ds\le CS$. The martingale part of $h$ has a bracket of rate at most $C(1+\beta\one_{h>0})$, so by Doob's inequality its supremum up to $t_*S\wedge\tau$ is of order $\sqrt S$ in $L^2$. Since $h$ is bounded, $\sup_{t\le t_*S}|\int_0^{t\wedge\tau}\cL h\,ds|$ is at most of order $\sqrt S$ in probability.
+
+Put $A=A_1+pqA_2$. This is a function of $a_1$, $h$ and $b_1$. By the argument of \cref{lem:rec}, $RA$ is a function of the same gaps with $U\,RA=-(A-A(\mathbf 0))$, and $RA$ and $V\,RA$ are bounded before $\tau$. Therefore
+\[
+ \beta\int_0^{t\wedge\tau}(A-A(\mathbf 0))\,ds=\int_0^{t\wedge\tau}V\,RA\,ds-\bigl[RA\bigr]_0^{t\wedge\tau}+M'_t ,
+\]
+where $M'$ is a martingale with bounded jumps of total rate at most $C\beta$. So $\sup_{t\le t_*S}|M'_t|$ is of order $\sqrt{\beta S}$ in $L^2$. Dividing by $\beta S$ we see that $\frac1S\int_0^{St\wedge\tau}(A-A(\mathbf 0))ds\to0$, uniformly for $t\le t_*$, in probability. At the state $\mathbf 0$
+\[
+ A(\mathbf 0)=q^2+p^2k+pq(1+k)\;\longrightarrow\;q^2+pq+pq+q^2=2q\qquad(\beta\to\infty),
+\]
+because $k\to r$ and $pr=q$. This gives~\eqref{eq:bracket} for the martingale part of $Z$. The jumps of $\hat Z_n-Z$ are at most $C/\beta$, with total rate at most $C\beta$. So the bracket of its martingale part is at most $CS/\beta$ up to time $t_*S$. By the Cauchy--Schwarz inequality for brackets the difference between the bracket of $M$ and that of the martingale part of $Z$ is $o(S)$ in probability. This proves~\eqref{eq:bracket}.
+
+\subsection{Conclusion}
+The jumps of $\beta^{-n}M_{S\,\cdot}$ are at most $C\beta^{-n}$, and by~\eqref{eq:bracket} its predictable bracket, which is continuous in $t$, converges to $2qt$. By the martingale central limit theorem~\cite[Theorem~7.1.4]{EK86} it converges to $\sqrt{2q}\,W$. The processes $X$, $Y$ and $\hat Z_n$ differ by at most a constant before $\tau$, and $\PP(\tau\le t_*S)\to0$. This proves \cref{thm:brown}. \qed
+
+\section{Instantaneous refilling}\label{sec:instant}
+Suppose that a vacated site is refilled at once, by the type of one of its two neighbours, chosen with probabilities proportional to the birth rates. This gives a process on $\{1,2\}^\ZZ$ in which each site changes its type at a rate that depends on its two neighbours. At $\gamma=2(r-1)$ the rates are as follows. If both neighbours have the type of the site, the rate is $0$. If exactly one neighbour has the other type, a $1$ becomes $2$ at rate $r/(1+r)=q$ and a $2$ becomes $1$ at rate $(1+\gamma/2)/(1+r)=q$. If both neighbours have the other type, a $1$ changes at rate $d_1=1$ and a $2$ at rate $d_2=1+\gamma=2r-1$. These rates are bounded, so the process is well defined~\cite[Chapter~III]{Lig85}. We take this process as given and do not discuss its relation to the limit $\beta\to\infty$ of $\eta$.
+
+\begin{proposition}\label{prop:instant}
+Let $r>1$ and $\gamma=2(r-1)$. Start the process with instantaneous refilling from a translation invariant law in which a site has type $1$ with probability $\alpha\in(0,1)$ and two neighbours have different types with probability $s_0$. Let $s(t)$ be the probability that two neighbours have different types at time $t$. There is an absolute constant $C$ with $s(t)\le Ct^{-1/2}$ for $t>0$. As $t\to\infty$ the law of the process converges to a mixture of the constant configurations $1$ and $2$. The weight $\alpha_\infty$ of the configuration $1$ satisfies
+\[
+ \alpha+\frac{s_0}2\cdot\frac{r-1}{r+1}\le\alpha_\infty\le\alpha+\frac{s_0}2\cdot\frac{(r-1)(2r+1)}{(r+1)(2r-1)}<1 .
+\]
+\end{proposition}
+
+So neither type wins. For $s_0>0$ the weight of type $1$ is larger than its initial density, while for large finite $\beta$ type $2$ wins.
+
+\begin{proof}
+A \emph{wall} is a bond between two neighbours of different types. A change at a site with exactly one neighbour of the other type moves a wall by one bond. A change at a site with two neighbours of the other type removes two walls at distance $1$. No walls are created, and walls do not pass each other.
+
+\emph{Decay of $s$.} Consider two consecutive walls at distance $g\le l$ at some time, and follow them until one of them is removed. No other wall is ever between them. While $g\ge2$, the distance decreases by $1$ at rate $2q$ and increases by $1$ at rate at most $2q$. The outward move of a wall can be replaced by its removal together with another wall. Let $\tau'$ be the first time at which one of the two walls is removed, or $g=1$, or $g=2l$. For $g<2l$ the function $g(4l-g)$ has drift at most $2q(4l-2g-1)-2q(4l-2g+1)=-4q$ up to $\tau'$. So $\EE\tau'\le4l^2/(4q)\le2l^2$, since $q\ge\frac12$. Up to $\tau'$ the distance is a supermartingale, so $g=2l$ is reached with probability at most $\frac12$. Hence with probability at least $\frac14$ one of the walls is removed or $g=1$ at some time before $8l^2$. When $g=1$, a removal occurs at rate at least $\min(d_1,d_2)\ge1$, and $g$ increases at rate at most $2q\le2$. So with probability at least $e^{-2}(1-e^{-1})$ a removal occurs within one unit of time. Altogether, one of the two walls is removed within time $9l^2$ with probability at least $\pi=\frac14e^{-2}(1-e^{-1})$.
+
+Let $l\ge1$, and let $N$ be the number of walls in a given set of $l$ consecutive bonds at time $t$. Pair the first with the second, the third with the fourth, and so on. There are at least $(N-1)/2$ pairs, and $\EE N=l\,s(t)$. By translation invariance the expected number of walls among these $l$ bonds that are removed before $t+9l^2$ is $l(s(t)-s(t+9l^2))$. Therefore
+\[
+ s(t+9l^2)\le\Bigl(1-\frac\pi2\Bigr)s(t)+\frac{\pi}{2l}.
+\]
+Let $j_0$ be such that $(1-\pi/2)^{j_0}\le\frac14$. After $j_0$ steps we have $s(t+9j_0l^2)\le\frac14s(t)+\frac1l$. Apply this with $l=2^i$ for $i=0,1,2,\dots$ successively, starting at time $0$. If $s\le4\cdot2^{-i}$ before step $i$, then $s\le2\cdot2^{-i}=4\cdot2^{-(i+1)}$ after it. The time used up to step $i$ is at most $12j_0\cdot4^{i+1}$, and $s$ is nonincreasing. This gives $s(t)\le Ct^{-1/2}$.
+
+\emph{The weight.} Let $\alpha(t)$ be the probability of type $1$ at a site at time $t$, and let $\pi_i(t)$ be the probability that a site has type $i$ and both its neighbours have the other type. By translation invariance the expected number of neighbours of type $2$ of a site, counted if this site has type $1$, is $s(t)$. So the probability that a site has type $1$ and exactly one neighbour of type $2$ is $s-2\pi_1$. In the same way the probability for type $2$ is $s-2\pi_2$. Hence
+\begin{align*}
+ \alpha'&=q(s-2\pi_2)+d_2\pi_2-q(s-2\pi_1)-d_1\pi_1=\frac{r-1}{r+1}\,\pi_1+\frac{(r-1)(2r+1)}{r+1}\,\pi_2,\\
+ s'&=-2\pi_1-2(2r-1)\pi_2 .
+\end{align*}
+Integrate from $0$ to $\infty$. Since $s(t)\to0$, we get $\int_0^\infty(\pi_1+(2r-1)\pi_2)dt=s_0/2$. So $\alpha(t)$ increases to a limit $\alpha_\infty$ with the stated bounds. The second factor in the upper bound is smaller than $1$, because $(r+1)(2r-1)-(r-1)(2r+1)=2r>0$. Since $s_0\le2(1-\alpha)$, the upper bound is less than $1$. The probability that an interval of $\ell$ sites contains both types is at most $\ell s(t)\to0$, so the law converges to the mixture with weight $\alpha_\infty$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is $\gamma_-(\beta)=\gamma_+(\beta)$ for fixed large $\beta$, and what happens at this value? \Cref{cor:main}(c) shows that the difference is smaller than every power of $1/\beta$. The proof needs a corrected drift that is larger than the remainder $\beta^{-n-1}F_{n+1}$ in~\eqref{eq:drift}. If the drift vanishes to all orders, it gives no sign.
+\item Is there one critical value of $\gamma$ for every $\beta>\beta_c$, as Lanchier and Mercer~\cite{LM24} conjecture? \Cref{thm:main} needs large $\beta$ in \cref{prop:block}, where a long cell must not become vacant during a time of order $\beta^{2n}$. We do not compute $\beta_0$, and a direct count of the constants would give a very large number.
+\item Can \cref{thm:cluster}(c) be completed by showing that for no rates there is a stationary law with a single interface and infinitely many particles on both sides? The proof counts changes of type, and a single change is never lost while there are infinitely many particles on both sides of it. One would have to show that the position of the interface cannot be tight, although it depends on the gaps on both sides.
+\item Let $\gamma=\Gamma_n(\beta)+u\beta^{-n}$ with $u\ne0$, and start with $\lfloor x\beta^n\rfloor$ consecutive particles of the winning type among particles of the other type. \Cref{thm:brown} suggests that the survival probability converges to $1-\exp(-|u|x/(2r))$, the probability that the distance of two independent copies of the limit process, one for each end, never reaches $0$. The proof of \cref{thm:brown} applies as long as the two interfaces are far apart. It does not show that a short interval of the winning type dies out with probability tending to $1$.
+\item Durrett's simulation is on $\ZZ^2$. Does type $2$ win there for large $\beta$ at the value of $\gamma$ at which neither type wins under instantaneous refilling, if there is such a value? The gaps in \cref{sec:front} and the words in \cref{sec:graph,sec:cluster} use the order of the particles on a line. In the plane the interface is a curve, a birth can separate two regions of the other type, and we have no replacement for the scalar front $Z$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked with the Brain framework~\cite{BrainFramework} and with Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods. It is described in~\cite{MathBrainPaper}.
+
+\section*{Code and data}
+The programs named in \cref{sec:coeff} use Python~3, and \texttt{check\_finite\_A.py} also needs NumPy. The program \texttt{coefficients.py} uses the module \texttt{ratfun.py}, which contains the exact arithmetic for rational functions. In the output $\beta$ is written as \texttt{A}. Each program runs in less than two minutes on a personal computer. No other data were used. Math Brain, the shared memory in which the AI systems record and look up claims and proofs, is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The model is due to Durrett and Levin~\cite{DL97} and the question to Durrett~\cite{Dur09}. Lanchier and Mercer~\cite{LM24} proved that on the line each type wins for suitable $\gamma$. The proofs also rest on the domination theorem of Liggett, Schonmann and Stacey~\cite{LSS97}, on Durrett's contour bound for oriented percolation~\cite{Dur84} and on the complete convergence theorem for the contact process~\cite{Lig85,Lig99}.
+
+In December 2026 Codex (OpenAI) wrote the first proofs of \cref{thm:coeff}, \cref{thm:cluster}(a) and (b), \cref{prop:instant} and the case $n=1$ of \cref{thm:brown}. For $r>1$ it also proved which type wins at a value of $\gamma$ given by a fixed expansion on either side of the dividing value, including $\gamma=2(r-1)$, and it stated that $\gamma_-$ and $\gamma_+$ agree to every order. Claude Opus 5.6 (Anthropic) derived all steps again, computed the coefficients with new programs, and wrote the text. It put \cref{thm:main} in its present form, which is uniform in $\gamma$ and $r$ and includes equal birth rates, and it proved \cref{cor:main}(c) from it. It also added \cref{thm:cluster}(c), the case of general $n$ in \cref{thm:brown}, and \cref{tab:c2}. A separate instance of Claude Opus 5.6, which was given only the paper and the programs, derived the proofs again. It found no false step, and it corrected the truncation in one of the numerical checks. Claude Fable 5.2 (Anthropic) made the last changes to the abstract and the format. No mathematician has read the proofs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{AV26} I. Alvarenga and D. Valesin, \emph{Interface for variants of the contact process}, preprint, 2026. arXiv:2602.23149
+\bibitem{Dur84} R. Durrett, \emph{Oriented percolation in two dimensions}, Ann. Probab. 12 (1984), no. 4, 999--1040. \url{https://doi.org/10.1214/aop/1176993140}
+\bibitem{Dur09} R. Durrett, \emph{Coexistence in stochastic spatial models}, Ann. Appl. Probab. 19 (2009), no. 2, 477--496. \url{https://doi.org/10.1214/08-AAP590}. arXiv:0906.2293
+\bibitem{DL97} R. Durrett and S. Levin, \emph{Allelopathy in spatially distributed populations}, J. Theoret. Biol. 185 (1997), no. 2, 165--171. \url{https://doi.org/10.1006/jtbi.1996.0292}
+\bibitem{EK86} S. N. Ethier and T. G. Kurtz, \emph{Markov Processes: Characterization and Convergence}, Wiley, New York, 1986. \url{https://doi.org/10.1002/9780470316658}
+\bibitem{Har78} T. E. Harris, \emph{Additive set-valued Markov processes and graphical methods}, Ann. Probab. 6 (1978), no. 3, 355--378. \url{https://doi.org/10.1214/aop/1176995523}
+\bibitem{INL98} Y. Iwasa, M. Nakamaru and S. A. Levin, \emph{Allelopathy of bacteria in a lattice population: competition between colicin-sensitive and colicin-producing strains}, Evol. Ecol. 12 (1998), 785--802. \url{https://doi.org/10.1023/A:1006590431483}
+\bibitem{Lan05} N. Lanchier, \emph{A multitype contact process with frozen sites: a spatial model of allelopathy}, J. Appl. Probab. 42 (2005), no. 4, 1109--1119. \url{https://doi.org/10.1017/S0021900200001145}. arXiv:math/0401353
+\bibitem{LM24} N. Lanchier and M. Mercer, \emph{Durrett--Levin spatial model of allelopathy}, ALEA Lat. Am. J. Probab. Math. Stat. 21 (2024), 321--343. \url{https://doi.org/10.30757/ALEA.v21-14}. arXiv:2305.17016
+\bibitem{Lig85} T. M. Liggett, \emph{Interacting Particle Systems}, Springer, New York, 1985.
+\bibitem{Lig99} T. M. Liggett, \emph{Stochastic Interacting Systems: Contact, Voter and Exclusion Processes}, Springer, Berlin, 1999. \url{https://doi.org/10.1007/978-3-662-03990-8}
+\bibitem{LSS97} T. M. Liggett, R. H. Schonmann and A. M. Stacey, \emph{Domination by product measures}, Ann. Probab. 25 (1997), no. 1, 71--95. \url{https://doi.org/10.1214/aop/1024404279}
+\bibitem{MBV19} T. Mountford, P. L. Barrios Pantoja and D. Valesin, \emph{The asymmetric multitype contact process}, Stochastic Process. Appl. 129 (2019), no. 8, 2783--2820. \url{https://doi.org/10.1016/j.spa.2018.08.006}. arXiv:1803.01533
+\bibitem{MV16} T. Mountford and D. Valesin, \emph{Functional central limit theorem for the interface of the symmetric multitype contact process}, ALEA Lat. Am. J. Probab. Math. Stat. 13 (2016), 481--519. \url{https://doi.org/10.30757/ALEA.v13-20}. arXiv:1509.04339
+\bibitem{Neu92} C. Neuhauser, \emph{Ergodic theorems for the multitype contact process}, Probab. Theory Related Fields 91 (1992), no. 3--4, 467--506. \url{https://doi.org/10.1007/BF01192067}
+\bibitem{Shm26} Y. Shmalo, \emph{The birth/death-ratio criterion fails for competing contact processes: on $\ZZ$ the faster-turnover type wins at equal ratios and beats a slightly higher ratio}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24995362}
+\bibitem{Val10} D. Valesin, \emph{Multitype contact process on $\ZZ$: extinction and interface}, Electron. J. Probab. 15 (2010), no. 73, 2220--2260. \url{https://doi.org/10.1214/EJP.v15-836}. arXiv:1004.1958
+
+\bibitem{BrainFramework}
+\emph{Brain framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo}
+\emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+preprint, 2026, Zenodo. \url{https://doi.org/10.5281/zenodo.24150837}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Notation}
+\noindent
+\begin{tabular}{@{}p{0.17\textwidth}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\beta$, $r$, $\gamma$, $\eta_t$ & birth rate of type $1$; ratio of the birth rates; inhibition; the process & \cref{sec:intro} & \eqref{eq:model}\\
+$f$, $e$, $S_f$ & a type, the other type; $f$ is present at all times & \cref{sec:intro} & Def.~\ref{def:wins}\\
+$\zeta^f$, $\nu_f$ & one-type process from full occupation; its limit law & \cref{sec:intro} & Def.~\ref{def:wins}\\
+$g_j$, $\Gamma_n(\beta)$ & coefficients of the dividing series; its partial sums & \cref{sec:series} & Thm.~\ref{thm:main}, Lem.~\ref{lem:series}\\
+$\gamma_-(\beta)$, $\gamma_+(\beta)$ & ends of the undecided interval & \cref{sec:intro} & Cor.~\ref{cor:main}\\
+$\zeta^{f,s}$, $\theta^C$ & one-type process from full at time $s$; lower process on $C$ & \cref{sec:graph} & p.~\pageref{lem:mono}\\
+$X$, $Y$, $a_i$, $h$, $b_i$ & ends of the two types at an interface; gaps & \cref{sec:front} & p.~\pageref{sec:front}\\
+$k$, $p$, $q$, $\kappa$ & $1+\gamma/2$; $1/(1+r)$; $r/(1+r)$; death rate of $Q_1$ & \cref{sec:front} & p.~\pageref{sec:front}\\
+$\cL$, $U$, $V$ & generator $\beta U+V$; births; deaths & \cref{sec:front} & p.~\pageref{sec:front}\\
+$Z$, $\hat Z_n$ & front; corrected front & \cref{sec:front} & \eqref{eq:Z}, \eqref{eq:drift}\\
+$R$, $F_j$, $c_j$, $\psi$ & Green operator of $U$; recursion; $RF_0$ & \cref{sec:front} & \eqref{eq:rec}, \eqref{eq:psi1}\\
+$\chi_j$ & coefficients of the formal root $k$ & \cref{sec:series} & Lem.~\ref{lem:series}\\
+$n$, $\eps$, $\bar r$, $v$ & order; distance from the series; bound for $r$; drift & \cref{sec:block} & \eqref{eq:gammastar}\\
+$m$, $H$, $K$, $L$, $T$ & density of seeds; cell length; block constants & \cref{sec:block} & \eqref{eq:gammastar}\\
+$I(x)$, $\Lambda(x)$, $J(x)$ & seed interval; block; protected core & \cref{sec:block} & \eqref{eq:gammastar}\\
+$\cS(x,s,\sigma)$, $\phi(i,j)$ & success of a block; flags & \cref{sec:block,sec:proof} & Prop.~\ref{prop:block}, Lem.~\ref{lem:perc}\\
+$N(I)$, $D(t)$, $c_*$ & number of changes; its density; erasure constant & \cref{sec:cluster} & p.~\pageref{sec:cluster}\\
+$\varphi^\pm(x)$ & probability of a change next to $x$ & \cref{sec:cluster} & \eqref{eq:avg}\\
+$S$, $A_1$, $A_2$, $A$ & $\beta^{2n}$; parts of the bracket & \cref{sec:brown} & \eqref{eq:bracket}, \eqref{eq:Lh}\\
+$s(t)$, $\alpha$, $\alpha_\infty$ & density of walls; weights of type $1$ & \cref{sec:instant} & Prop.~\ref{prop:instant}\\
+\bottomrule
+\end{tabular}
+
+\end{document}
