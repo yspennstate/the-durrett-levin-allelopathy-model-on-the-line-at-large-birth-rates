@@ -1,5 +1,7 @@
 # The Durrett-Levin allelopathy model on the line at large birth rates
 
+Zenodo: [doi:10.5281/zenodo.25627195](https://doi.org/10.5281/zenodo.25627195) (all versions).
+
 Yitzchak Shmalo
 
 In the model of Durrett and Levin two types compete for the sites of a lattice. Type 1 has the smaller birth rate, and
