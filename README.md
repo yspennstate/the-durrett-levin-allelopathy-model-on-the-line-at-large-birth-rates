@@ -18,7 +18,7 @@ converges to Brownian motion with drift.
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `code/coefficients.py`: the coefficients of the expansion of the drift, in exact arithmetic.
 - `code/ratfun.py`: arithmetic for rational functions of two variables, used by `coefficients.py`.
 - `code/check_forward.py`: a second computation of the same coefficients from the process seen from the interface.
